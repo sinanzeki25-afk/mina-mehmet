@@ -366,57 +366,47 @@
 
 
 
-    <!-- SAYAÇ -->
+    
+<!-- SAYAÇ -->
 
-    <section class="love-counter">
+<section class="love-counter">
 
-        <p>
-            01.04.2026'dan beri
-        </p>
+    <p>01.04.2026'dan beri</p>
 
-        <div id="daysTogether">
-            0
+    <div id="daysTogether" class="counter-units">
+
+        <div class="counter-unit">
+            <strong id="counterYears">0</strong>
+            <span>YIL</span>
         </div>
 
-        <span>
-            GÜN ❤️
-        </span>
+        <div class="counter-unit">
+            <strong id="counterMonths">0</strong>
+            <span>AY</span>
+        </div>
 
-    </section>
+        <div class="counter-unit">
+            <strong id="counterDays">0</strong>
+            <span>GÜN</span>
+        </div>
 
+        <div class="counter-unit">
+            <strong id="counterHours">00</strong>
+            <span>SAAT</span>
+        </div>
 
-    <script>
-    (function () {
+    </div>
 
-        const counter =
-            document.getElementById("daysTogether");
+    <div class="counter-small">
+        <span id="counterMinutes">00</span> dakika
+        ·
+        <span id="counterSeconds">00</span> saniye
+    </div>
 
-        if (!counter) {
-            return;
-        }
+    <span class="counter-heart">BİRLİKTE ❤️</span>
 
-        const startDate =
-            new Date(2026, 3, 1);
+</section>
 
-        const today =
-            new Date();
-
-        startDate.setHours(0, 0, 0, 0);
-        today.setHours(0, 0, 0, 0);
-
-        const difference =
-            today.getTime() - startDate.getTime();
-
-        const days =
-            Math.max(
-                Math.floor(difference / 86400000),
-                0
-            );
-
-        counter.textContent = days;
-
-    })();
-    </script>
 
 
 
