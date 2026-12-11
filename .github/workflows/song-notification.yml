@@ -2,6 +2,7 @@
 name: Song Change Notification
 
 'on':
+  workflow_dispatch:
   push:
     branches:
       - main
