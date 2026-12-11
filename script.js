@@ -1,4 +1,3 @@
-```javascript
 console.log("SCRIPT.JS ÇALIŞIYOR ❤️");
 
 /* ==================================================
@@ -6,12 +5,7 @@ console.log("SCRIPT.JS ÇALIŞIYOR ❤️");
 ================================================== */
 
 const dailySongs = [
-   
-    {
-        title: "Şivesi Sensin Aşkın",
-        artist: "Yıldız Tilbe",
-        id: "6a0erEKjQmdWH6OzremXOW"
-    },
+
     {
         title: "Med Cezir",
         artist: "Levent Yüksel",
@@ -51,6 +45,11 @@ const dailySongs = [
         title: "Seni Özlüyorum",
         artist: "Gazapizm",
         id: "3kXbPFT8z6iEbkplTrousF"
+    },
+    {
+        title: "Şivesi Sensin Aşkın",
+        artist: "Yıldız Tilbe",
+        id: "6a0erEKjQmdWH6OzremXOW"
     }
 ];
 
@@ -77,8 +76,11 @@ function updateDailySong() {
         return;
     }
 
+    /* Listenin ilk şarkısı (Med Cezir) bu tarihte çalar.
+       Sonraki her gün listedeki bir sonraki şarkıya geçilir. */
+
     const songStartDate =
-    new Date(2026, 8, 11);
+        new Date(2026, 11, 11);
 
     const today =
         new Date();
@@ -787,4 +789,3 @@ setupLetter();
 setupNotes();
 
 setupPushNotifications();
-```
