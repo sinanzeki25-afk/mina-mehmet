@@ -173,7 +173,7 @@ function setupLetter() {
 ================================================== */
 
 const SUPABASE_URL =
-    "https://jqppvpymbfqsjrnaccat.supabase.co";
+    "https://sqkeqrisdqybjaftmeae.supabase.co"; 
 
 const SUPABASE_KEY =
     "sb_publishable__ve5vd2YY7eksu4zBRPJ2g_XyM8bAzw";
