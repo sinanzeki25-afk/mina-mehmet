@@ -113,28 +113,81 @@ function updateDailySong() {
    GÜN SAYACI
 ================================================== */
 
+
 function updateLoveCounter() {
 
-    const counter =
-        document.getElementById("daysTogether");
+    const startDate = new Date(2026, 3, 1);
 
-    if (!counter) {
-        return;
+    function update() {
+
+        const now = new Date();
+
+        const yearsElement = document.getElementById("counterYears");
+        const monthsElement = document.getElementById("counterMonths");
+        const daysElement = document.getElementById("counterDays");
+        const hoursElement = document.getElementById("counterHours");
+        const minutesElement = document.getElementById("counterMinutes");
+        const secondsElement = document.getElementById("counterSeconds");
+
+        if (!yearsElement || !monthsElement || !daysElement ||
+            !hoursElement || !minutesElement || !secondsElement) {
+            return;
+        }
+
+        if (now < startDate) return;
+
+        let years = now.getFullYear() - startDate.getFullYear();
+
+        let anchor = new Date(startDate);
+        anchor.setFullYear(startDate.getFullYear() + years);
+
+        if (anchor > now) {
+            years--;
+            anchor = new Date(startDate);
+            anchor.setFullYear(startDate.getFullYear() + years);
+        }
+
+        let months =
+            (now.getFullYear() - anchor.getFullYear()) * 12 +
+            now.getMonth() - anchor.getMonth();
+
+        let monthAnchor = new Date(anchor);
+        monthAnchor.setMonth(anchor.getMonth() + months);
+
+        if (monthAnchor > now) {
+            months--;
+            monthAnchor = new Date(anchor);
+            monthAnchor.setMonth(anchor.getMonth() + months);
+        }
+
+        let remaining = now - monthAnchor;
+
+        const days = Math.floor(remaining / 86400000);
+        remaining %= 86400000;
+
+        const hours = Math.floor(remaining / 3600000);
+        remaining %= 3600000;
+
+        const minutes = Math.floor(remaining / 60000);
+        remaining %= 60000;
+
+        const seconds = Math.floor(remaining / 1000);
+
+        yearsElement.textContent = years;
+        monthsElement.textContent = months;
+        daysElement.textContent = days;
+        hoursElement.textContent = String(hours).padStart(2, "0");
+        minutesElement.textContent = String(minutes).padStart(2, "0");
+        secondsElement.textContent = String(seconds).padStart(2, "0");
     }
 
-    const startDate = new Date(2026, 3, 1);
-    const today = new Date();
+    update();
 
-    startDate.setHours(0, 0, 0, 0);
-    today.setHours(0, 0, 0, 0);
+    if (window.loveCounterInterval) {
+        clearInterval(window.loveCounterInterval);
+    }
 
-    const difference =
-        today.getTime() - startDate.getTime();
-
-    const days =
-        Math.floor(difference / 86400000);
-
-    counter.textContent = Math.max(days, 0);
+    window.loveCounterInterval = setInterval(update, 1000);
 }
 
 
