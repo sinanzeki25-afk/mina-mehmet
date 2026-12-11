@@ -583,66 +583,36 @@ function urlBase64ToUint8Array(base64String) {
 }
 
 
+
 async function setupPushNotifications() {
+    const button = document.getElementById("enableNotifications");
+    const status = document.getElementById("notificationStatus");
 
-    const button =
-        document.getElementById("enableNotifications");
-
-    const status =
-        document.getElementById("notificationStatus");
-
-    if (!button) {
-        return;
-    }
-
-    if (!("serviceWorker" in navigator)) {
-        return;
-    }
-
-    if (!("PushManager" in window)) {
-        return;
-    }
-
-    if (!("Notification" in window)) {
+    if (!button || !("serviceWorker" in navigator) ||
+        !("PushManager" in window) || !("Notification" in window)) {
         return;
     }
 
     if (!VAPID_PUBLIC_KEY) {
-
-        if (status) {
-            status.textContent =
-                "Bildirim sistemi kuruluyor...";
-        }
-
+        if (status) status.textContent = "Bildirim sistemi kuruluyor...";
         return;
     }
 
     try {
-
         const registration =
             await navigator.serviceWorker.register("./sw.js");
 
         button.onclick = async function () {
-
             try {
-
                 button.disabled = true;
                 button.textContent = "Hazırlanıyor...";
 
-                const permission =
-                    await Notification.requestPermission();
+                const permission = await Notification.requestPermission();
 
                 if (permission !== "granted") {
-
-                    if (status) {
-                        status.textContent =
-                            "Bildirim izni verilmedi.";
-                    }
-
+                    if (status) status.textContent = "Bildirim izni verilmedi.";
                     button.disabled = false;
-                    button.textContent =
-                        "🔔 Bildirimleri Aç";
-
+                    button.textContent = "🔔 Bildirimleri Aç";
                     return;
                 }
 
@@ -650,52 +620,65 @@ async function setupPushNotifications() {
                     await registration.pushManager.getSubscription();
 
                 if (!subscription) {
-
-                    subscription =
-                        await registration.pushManager.subscribe({
-
-                            userVisibleOnly: true,
-
-                            applicationServerKey:
-                                urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
-
-                        });
+                    subscription = await registration.pushManager.subscribe({
+                        userVisibleOnly: true,
+                        applicationServerKey:
+                            urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+                    });
                 }
 
-                const subscriptionJSON =
-                    subscription.toJSON();
+                const subscriptionJSON = subscription.toJSON();
 
-                console.log(
-                    "PUSH ABONELİĞİ:",
-                    subscriptionJSON
+                let deviceId = localStorage.getItem("minaDeviceId");
+
+                if (!deviceId) {
+                    deviceId = crypto.randomUUID();
+                    localStorage.setItem("minaDeviceId", deviceId);
+                }
+
+                const response = await fetch(
+                    SUPABASE_URL + "/rest/v1/push_subscriptions",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "apikey": SUPABASE_KEY,
+                            "Authorization": "Bearer " + SUPABASE_KEY,
+                            "Prefer": "return=minimal"
+                        },
+                        body: JSON.stringify({
+                            endpoint: subscriptionJSON.endpoint,
+                            subscription: subscriptionJSON,
+                            device_id: deviceId
+                        })
+                    }
                 );
 
-                if (status) {
-                    status.textContent =
-                        "Bildirimler başarıyla açıldı ❤️";
+                if (!response.ok && response.status !== 409) {
+                    const errorText = await response.text();
+                    throw new Error(errorText);
                 }
 
-                button.textContent =
-                    "🔔 Bildirimler Açık";
+                if (status) {
+                    status.textContent = "Bildirimler başarıyla açıldı ❤️";
+                }
+
+                button.textContent = "🔔 Bildirimler Açık";
+                button.disabled = false;
 
             } catch (error) {
-
                 console.error("PUSH HATASI:", error);
 
                 if (status) {
-                    status.textContent =
-                        "HATA: " + error.message;
+                    status.textContent = "HATA: " + error.message;
                 }
 
                 button.disabled = false;
-
-                button.textContent =
-                    "🔔 Bildirimleri Aç";
+                button.textContent = "🔔 Bildirimleri Aç";
             }
         };
 
     } catch (error) {
-
         console.error("Service Worker hatası:", error);
     }
 }
