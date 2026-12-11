@@ -556,7 +556,7 @@ function setupNotes() {
    PUSH BİLDİRİMLERİ
 ================================================== */
 
-const VAPID_PUBLIC_KEY = "";
+const VAPID_PUBLIC_KEY = "BMYPxTZPNjru7TpxHcLNiWReqAF0HqncC8JmB0iP9TGn4rGw7J7s1dgphEUsGETtGMV9Dkz5Fu5ggb0WlbMSDgE";
 
 
 function urlBase64ToUint8Array(base64String) {
