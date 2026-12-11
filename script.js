@@ -5,41 +5,7 @@ console.log("SCRIPT.JS ÇALIŞIYOR ❤️");
 ================================================== */
 
 const dailySongs = [
-    {
-        title: "Med Cezir",
-        artist: "Levent Yüksel",
-        id: "2wwfz934Be5gDAIZktSaUs"
-    },
-    {
-        title: "Kandırdım",
-        artist: "Kenan Doğulu",
-        id: "4HuYkE2g6IV8iQjkqkynBu"
-    },
-    {
-        title: "Aşktan Ne Haber",
-        artist: "Sezen Aksu",
-        id: "5Ftku2ydxC3nkYHlkZU5Tx"
-    },
-    {
-        title: "Merak Etme Sen",
-        artist: "Ferdi Tayfur",
-        id: "6FM9XeNGodJPCsrTR0CE8w"
-    },
-    {
-        title: "İşim Olmaz",
-        artist: "Yıldız Tilbe",
-        id: "3aNLb5wo8gxb24YZUGMfbv"
-    },
-    {
-        title: "Sana Değer",
-        artist: "Yıldız Tilbe",
-        id: "4eMwobkGjF1KlhGrMA3lGy"
-    },
-    {
-        title: "Beni Hatırla",
-        artist: "Nazan Öncel",
-        id: "48Ldt3JkOLelOzhtL0wG2l"
-    },
+    
     {
         title: "Seni Özlüyorum",
         artist: "Gazapizm",
