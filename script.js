@@ -173,14 +173,13 @@ function setupLetter() {
 ================================================== */
 
 const SUPABASE_URL =
-    "https://sqkeqrisdqybjaftmeae.supabase.co"; 
+    "https://sqkeqrisdqybjaftmeae.supabase.co";
 
 const SUPABASE_KEY =
-    "sb_publishable__ve5vd2YY7eksu4zBRPJ2g_XyM8bAzw";
+    "sb_publishable_OyGnoKflzG-1znzls89FPw_OuPx4gjI";
 
 const NOTES_API =
     SUPABASE_URL + "/rest/v1/notes";
-
 
 /* ==================================================
    GÜVENLİ METİN
