@@ -5,7 +5,6 @@ console.log("SCRIPT.JS ÇALIŞIYOR ❤️");
 ================================================== */
 
 const dailySongs = [
-
     {
         title: "Med Cezir",
         artist: "Levent Yüksel",
@@ -53,6 +52,7 @@ const dailySongs = [
     }
 ];
 
+
 /* ==================================================
    GÜNLÜK ŞARKI
 ================================================== */
@@ -68,51 +68,32 @@ function updateDailySong() {
     const spotifyFrame =
         document.getElementById("dailySpotify");
 
-    if (
-        !songTitle ||
-        !songArtist ||
-        !spotifyFrame
-    ) {
+    if (!songTitle || !songArtist || !spotifyFrame) {
         return;
     }
 
-    /* Listenin ilk şarkısı (Med Cezir) bu tarihte çalar.
-       Sonraki her gün listedeki bir sonraki şarkıya geçilir. */
-
-    const songStartDate =
-        new Date(2026, 11, 11);
-
-    const today =
-        new Date();
+    const songStartDate = new Date(2026, 11, 11);
+    const today = new Date();
 
     songStartDate.setHours(0, 0, 0, 0);
     today.setHours(0, 0, 0, 0);
 
     const difference =
-        today.getTime() -
-        songStartDate.getTime();
+        today.getTime() - songStartDate.getTime();
 
     const dayNumber =
-        Math.floor(
-            difference / 86400000
-        );
+        Math.floor(difference / 86400000);
 
     const songIndex =
         (
-            dayNumber %
-            dailySongs.length +
+            dayNumber % dailySongs.length +
             dailySongs.length
-        ) %
-        dailySongs.length;
+        ) % dailySongs.length;
 
-    const song =
-        dailySongs[songIndex];
+    const song = dailySongs[songIndex];
 
-    songTitle.textContent =
-        song.title;
-
-    songArtist.textContent =
-        song.artist;
+    songTitle.textContent = song.title;
+    songArtist.textContent = song.artist;
 
     spotifyFrame.src =
         "https://open.spotify.com/embed/track/" +
@@ -141,26 +122,19 @@ function updateLoveCounter() {
         return;
     }
 
-    const startDate =
-        new Date(2026, 3, 1);
-
-    const today =
-        new Date();
+    const startDate = new Date(2026, 3, 1);
+    const today = new Date();
 
     startDate.setHours(0, 0, 0, 0);
     today.setHours(0, 0, 0, 0);
 
     const difference =
-        today.getTime() -
-        startDate.getTime();
+        today.getTime() - startDate.getTime();
 
     const days =
-        Math.floor(
-            difference / 86400000
-        );
+        Math.floor(difference / 86400000);
 
-    counter.textContent =
-        Math.max(days, 0);
+    counter.textContent = Math.max(days, 0);
 }
 
 
@@ -176,42 +150,26 @@ function setupLetter() {
     const letterContent =
         document.getElementById("letterContent");
 
-    if (
-        !letterButton ||
-        !letterContent
-    ) {
+    if (!letterButton || !letterContent) {
         return;
     }
 
-    letterButton.addEventListener(
-        "click",
-        function () {
+    letterButton.addEventListener("click", function () {
 
-            letterContent.classList.toggle(
-                "show"
-            );
+        letterContent.classList.toggle("show");
 
-            if (
-                letterContent.classList.contains(
-                    "show"
-                )
-            ) {
-
-                letterButton.textContent =
-                    "Mektubu Kapat";
-
-            } else {
-
-                letterButton.textContent =
-                    "Mektubu Aç ❤️";
-            }
+        if (letterContent.classList.contains("show")) {
+            letterButton.textContent = "Mektubu Kapat";
+        } else {
+            letterButton.textContent = "Mektubu Aç ❤️";
         }
-    );
+
+    });
 }
 
 
 /* ==================================================
-   SUPABASE
+   SUPABASE AYARLARI
 ================================================== */
 
 const SUPABASE_URL =
@@ -222,6 +180,20 @@ const SUPABASE_KEY =
 
 const NOTES_API =
     SUPABASE_URL + "/rest/v1/notes";
+
+
+/* ==================================================
+   GÜVENLİ METİN
+================================================== */
+
+function escapeHtml(text) {
+
+    const div = document.createElement("div");
+
+    div.textContent = text ?? "";
+
+    return div.innerHTML;
+}
 
 
 /* ==================================================
@@ -239,42 +211,29 @@ async function loadNotes() {
 
     try {
 
-        const response =
-            await fetch(
-                NOTES_API +
-                "?select=*&order=created_at.desc",
-                {
-                    method: "GET",
-
-                    headers: {
-                        "apikey":
-                            SUPABASE_KEY,
-
-                        "Authorization":
-                            "Bearer " +
-                            SUPABASE_KEY
-                    }
+        const response = await fetch(
+            NOTES_API + "?select=*&order=created_at.desc",
+            {
+                method: "GET",
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": "Bearer " + SUPABASE_KEY
                 }
-            );
+            }
+        );
 
         if (!response.ok) {
 
-            const errorText =
-                await response.text();
+            const errorText = await response.text();
 
-            console.error(
-                "NOTLAR GETİRİLEMEDİ:",
-                errorText
-            );
+            console.error("NOTLAR GETİRİLEMEDİ:", errorText);
 
-            notesList.innerHTML =
-                "<p>Notlar yüklenemedi.</p>";
+            notesList.textContent = "Notlar yüklenemedi.";
 
             return;
         }
 
-        const notes =
-            await response.json();
+        const notes = await response.json();
 
         notesList.innerHTML = "";
 
@@ -291,26 +250,23 @@ async function loadNotes() {
             const noteCard =
                 document.createElement("div");
 
-            noteCard.className =
-                "note-card";
+            noteCard.className = "note-card";
 
-            const date =
-                new Date(note.created_at);
+            const date = new Date(note.created_at);
 
             const formattedDate =
-                date.toLocaleDateString(
-                    "tr-TR"
-                ) +
+                date.toLocaleDateString("tr-TR") +
                 " " +
-                date.toLocaleTimeString(
-                    "tr-TR",
-                    {
-                        hour: "2-digit",
-                        minute: "2-digit"
-                    }
-                );
+                date.toLocaleTimeString("tr-TR", {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
 
             noteCard.innerHTML = `
+                <div class="note-author">
+                    ❤️ ${escapeHtml(note.author || "Mehmet")}
+                </div>
+
                 <div class="note-text">
                     ${escapeHtml(note.text)}
                 </div>
@@ -323,27 +279,24 @@ async function loadNotes() {
 
                     <button
                         class="delete-note-button"
-                        onclick="deleteNote(${note.id})">
+                        type="button"
+                        onclick="deleteNote(${Number(note.id)})">
                         Notu Sil
                     </button>
 
                 </div>
             `;
 
-            notesList.appendChild(
-                noteCard
-            );
+            notesList.appendChild(noteCard);
+
         });
 
     } catch (error) {
 
-        console.error(
-            "NOTLAR HATASI:",
-            error
-        );
+        console.error("NOTLAR HATASI:", error);
 
-        notesList.innerHTML =
-            "<p>Notlar yüklenirken hata oluştu.</p>";
+        notesList.textContent =
+            "Notlar yüklenirken hata oluştu.";
     }
 }
 
@@ -358,77 +311,65 @@ async function addNote() {
         document.getElementById("noteInput");
 
     const addNoteButton =
-        document.getElementById(
-            "addNoteButton"
-        );
+        document.getElementById("addNoteButton");
 
-    if (
-        !noteInput ||
-        !addNoteButton
-    ) {
+    const noteAuthor =
+        document.getElementById("noteAuthor");
+
+    if (!noteInput || !addNoteButton || !noteAuthor) {
         return;
     }
 
-    const text =
-        noteInput.value.trim();
+    const text = noteInput.value.trim();
+
+    const author = noteAuthor.value;
 
     if (!text) {
 
-        alert(
-            "Önce bir not yaz ❤️"
-        );
+        alert("Önce bir not yaz ❤️");
 
         return;
     }
 
-    addNoteButton.disabled =
-        true;
+    if (author !== "Mina" && author !== "Mehmet") {
 
-    addNoteButton.textContent =
-        "Ekleniyor...";
+        alert("Lütfen isim seç.");
+
+        return;
+    }
+
+    addNoteButton.disabled = true;
+    addNoteButton.textContent = "Ekleniyor...";
 
     try {
 
-        const response =
-            await fetch(
-                NOTES_API,
-                {
-                    method: "POST",
+        const response = await fetch(
+            NOTES_API,
+            {
+                method: "POST",
 
-                    headers: {
-                        "Content-Type":
-                            "application/json",
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": "Bearer " + SUPABASE_KEY,
+                    "Prefer": "return=minimal"
+                },
 
-                        "apikey":
-                            SUPABASE_KEY,
-
-                        "Authorization":
-                            "Bearer " +
-                            SUPABASE_KEY,
-
-                        "Prefer":
-                            "return=minimal"
-                    },
-
-                    body: JSON.stringify({
-                        text: text
-                    })
-                }
-            );
+                body: JSON.stringify({
+                    text: text,
+                    author: author
+                })
+            }
+        );
 
         if (!response.ok) {
 
-            const errorText =
-                await response.text();
+            const errorText = await response.text();
 
-            console.error(
-                "NOT EKLENEMEDİ:",
-                errorText
-            );
+            console.error("NOT EKLENEMEDİ:", errorText);
 
             alert(
-                "Not eklenemedi.\n\n" +
-                errorText
+                "Not eklenemedi.\n\n" + errorText
             );
 
             return;
@@ -440,22 +381,14 @@ async function addNote() {
 
     } catch (error) {
 
-        console.error(
-            "NOT EKLEME HATASI:",
-            error
-        );
+        console.error("NOT EKLEME HATASI:", error);
 
-        alert(
-            "Not eklenirken bağlantı hatası oluştu."
-        );
+        alert("Not eklenirken bağlantı hatası oluştu.");
 
     } finally {
 
-        addNoteButton.disabled =
-            false;
-
-        addNoteButton.textContent =
-            "Not Bırak ❤️";
+        addNoteButton.disabled = false;
+        addNoteButton.textContent = "Not Bırak ❤️";
     }
 }
 
@@ -466,10 +399,9 @@ async function addNote() {
 
 async function deleteNote(id) {
 
-    const confirmed =
-        confirm(
-            "Bu notu silmek istediğine emin misin?"
-        );
+    const confirmed = confirm(
+        "Bu notu silmek istediğine emin misin?"
+    );
 
     if (!confirmed) {
         return;
@@ -477,42 +409,26 @@ async function deleteNote(id) {
 
     try {
 
-        const response =
-            await fetch(
-                NOTES_API +
-                "?id=eq." +
-                id,
-                {
-                    method: "DELETE",
+        const response = await fetch(
+            NOTES_API + "?id=eq." + encodeURIComponent(id),
+            {
+                method: "DELETE",
 
-                    headers: {
-                        "apikey":
-                            SUPABASE_KEY,
-
-                        "Authorization":
-                            "Bearer " +
-                            SUPABASE_KEY,
-
-                        "Prefer":
-                            "return=minimal"
-                    }
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": "Bearer " + SUPABASE_KEY,
+                    "Prefer": "return=minimal"
                 }
-            );
+            }
+        );
 
         if (!response.ok) {
 
-            const errorText =
-                await response.text();
+            const errorText = await response.text();
 
-            console.error(
-                "NOT SİLİNEMEDİ:",
-                errorText
-            );
+            console.error("NOT SİLİNEMEDİ:", errorText);
 
-            alert(
-                "Not silinemedi.\n\n" +
-                errorText
-            );
+            alert("Not silinemedi.\n\n" + errorText);
 
             return;
         }
@@ -521,31 +437,10 @@ async function deleteNote(id) {
 
     } catch (error) {
 
-        console.error(
-            "NOT SİLME HATASI:",
-            error
-        );
+        console.error("NOT SİLME HATASI:", error);
 
-        alert(
-            "Not silinirken bağlantı hatası oluştu."
-        );
+        alert("Not silinirken bağlantı hatası oluştu.");
     }
-}
-
-
-/* ==================================================
-   GÜVENLİ METİN
-================================================== */
-
-function escapeHtml(text) {
-
-    const div =
-        document.createElement("div");
-
-    div.textContent =
-        text;
-
-    return div.innerHTML;
 }
 
 
@@ -555,19 +450,51 @@ function escapeHtml(text) {
 
 function setupNotes() {
 
-    const addNoteButton =
-        document.getElementById(
-            "addNoteButton"
-        );
+    const noteInput =
+        document.getElementById("noteInput");
 
-    if (!addNoteButton) {
+    const addNoteButton =
+        document.getElementById("addNoteButton");
+
+    const notesList =
+        document.getElementById("notesList");
+
+    if (!noteInput || !addNoteButton || !notesList) {
+        console.error("Not sistemi HTML elemanları bulunamadı.");
         return;
     }
 
-    addNoteButton.addEventListener(
-        "click",
-        addNote
-    );
+    /* İsim seçme alanını oluştur */
+
+    let authorSelect =
+        document.getElementById("noteAuthor");
+
+    if (!authorSelect) {
+
+        authorSelect = document.createElement("select");
+
+        authorSelect.id = "noteAuthor";
+        authorSelect.className = "note-author-select";
+
+        authorSelect.innerHTML = `
+            <option value="Mehmet">Mehmet ❤️</option>
+            <option value="Mina">Mina ❤️</option>
+        `;
+
+        noteInput.parentNode.insertBefore(
+            authorSelect,
+            noteInput
+        );
+    }
+
+    /* Butona tekrar tekrar olay eklenmesini önle */
+
+    if (addNoteButton.dataset.notesReady !== "true") {
+
+        addNoteButton.addEventListener("click", addNote);
+
+        addNoteButton.dataset.notesReady = "true";
+    }
 
     loadNotes();
 }
@@ -580,41 +507,24 @@ function setupNotes() {
 const VAPID_PUBLIC_KEY = "";
 
 
-function urlBase64ToUint8Array(
-    base64String
-) {
+function urlBase64ToUint8Array(base64String) {
 
     const padding =
-        "=".repeat(
-            (4 -
-                base64String.length % 4
-            ) % 4
-        );
+        "=".repeat((4 - base64String.length % 4) % 4);
 
     const base64 =
-        (
-            base64String +
-            padding
-        )
-        .replace(/-/g, "+")
-        .replace(/_/g, "/");
+        (base64String + padding)
+            .replace(/-/g, "+")
+            .replace(/_/g, "/");
 
-    const rawData =
-        window.atob(base64);
+    const rawData = window.atob(base64);
 
     const outputArray =
-        new Uint8Array(
-            rawData.length
-        );
+        new Uint8Array(rawData.length);
 
-    for (
-        let i = 0;
-        i < rawData.length;
-        ++i
-    ) {
+    for (let i = 0; i < rawData.length; ++i) {
 
-        outputArray[i] =
-            rawData.charCodeAt(i);
+        outputArray[i] = rawData.charCodeAt(i);
     }
 
     return outputArray;
@@ -624,41 +534,30 @@ function urlBase64ToUint8Array(
 async function setupPushNotifications() {
 
     const button =
-        document.getElementById(
-            "enableNotifications"
-        );
+        document.getElementById("enableNotifications");
 
     const status =
-        document.getElementById(
-            "notificationStatus"
-        );
+        document.getElementById("notificationStatus");
 
     if (!button) {
         return;
     }
 
-    if (
-        !("serviceWorker" in navigator)
-    ) {
+    if (!("serviceWorker" in navigator)) {
         return;
     }
 
-    if (
-        !("PushManager" in window)
-    ) {
+    if (!("PushManager" in window)) {
         return;
     }
 
-    if (
-        !("Notification" in window)
-    ) {
+    if (!("Notification" in window)) {
         return;
     }
 
     if (!VAPID_PUBLIC_KEY) {
 
         if (status) {
-
             status.textContent =
                 "Bildirim sistemi kuruluyor...";
         }
@@ -669,109 +568,83 @@ async function setupPushNotifications() {
     try {
 
         const registration =
-            await navigator.serviceWorker.register(
-                "./sw.js"
-            );
+            await navigator.serviceWorker.register("./sw.js");
 
-        button.onclick =
-            async function () {
+        button.onclick = async function () {
 
-                try {
+            try {
 
-                    button.disabled =
-                        true;
+                button.disabled = true;
+                button.textContent = "Hazırlanıyor...";
 
-                    button.textContent =
-                        "Hazırlanıyor...";
+                const permission =
+                    await Notification.requestPermission();
 
-                    const permission =
-                        await Notification.requestPermission();
-
-                    if (
-                        permission !== "granted"
-                    ) {
-
-                        if (status) {
-
-                            status.textContent =
-                                "Bildirim izni verilmedi.";
-                        }
-
-                        button.disabled =
-                            false;
-
-                        button.textContent =
-                            "🔔 Bildirimleri Aç";
-
-                        return;
-                    }
-
-                    let subscription =
-                        await registration
-                            .pushManager
-                            .getSubscription();
-
-                    if (!subscription) {
-
-                        subscription =
-                            await registration
-                                .pushManager
-                                .subscribe({
-                                    userVisibleOnly:
-                                        true,
-
-                                    applicationServerKey:
-                                        urlBase64ToUint8Array(
-                                            VAPID_PUBLIC_KEY
-                                        )
-                                });
-                    }
-
-                    const subscriptionJSON =
-                        subscription.toJSON();
-
-                    console.log(
-                        "PUSH ABONELİĞİ:",
-                        subscriptionJSON
-                    );
+                if (permission !== "granted") {
 
                     if (status) {
-
                         status.textContent =
-                            "Bildirimler başarıyla açıldı ❤️";
+                            "Bildirim izni verilmedi.";
                     }
 
-                    button.textContent =
-                        "🔔 Bildirimler Açık";
-
-                } catch (error) {
-
-                    console.error(
-                        "PUSH HATASI:",
-                        error
-                    );
-
-                    if (status) {
-
-                        status.textContent =
-                            "HATA: " +
-                            error.message;
-                    }
-
-                    button.disabled =
-                        false;
-
+                    button.disabled = false;
                     button.textContent =
                         "🔔 Bildirimleri Aç";
+
+                    return;
                 }
-            };
+
+                let subscription =
+                    await registration.pushManager.getSubscription();
+
+                if (!subscription) {
+
+                    subscription =
+                        await registration.pushManager.subscribe({
+
+                            userVisibleOnly: true,
+
+                            applicationServerKey:
+                                urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+
+                        });
+                }
+
+                const subscriptionJSON =
+                    subscription.toJSON();
+
+                console.log(
+                    "PUSH ABONELİĞİ:",
+                    subscriptionJSON
+                );
+
+                if (status) {
+                    status.textContent =
+                        "Bildirimler başarıyla açıldı ❤️";
+                }
+
+                button.textContent =
+                    "🔔 Bildirimler Açık";
+
+            } catch (error) {
+
+                console.error("PUSH HATASI:", error);
+
+                if (status) {
+                    status.textContent =
+                        "HATA: " + error.message;
+                }
+
+                button.disabled = false;
+
+                button.textContent =
+                    "🔔 Bildirimleri Aç";
+            }
+        };
 
     } catch (error) {
 
-        console.error(
-            "Service Worker hatası:",
-            error
-        );
+        console.error("Service Worker hatası:", error);
     }
 }
 
