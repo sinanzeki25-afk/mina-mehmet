@@ -311,6 +311,55 @@
     </section>
 
 
+<!-- FOTOĞRAF GALERİSİ -->
+<section class="section gallery-section">
+
+    <p class="section-label">BİZDEN KARELER</p>
+
+    <h2>
+        Biriktirdiğimiz<br>
+        güzel anılar.
+    </h2>
+
+    <p class="section-text">
+        Her fotoğrafın içinde yeniden yaşamak istediğim
+        bir an var. ❤️
+    </p>
+
+    <div class="photo-gallery">
+
+        <img src="images/WhatsApp%20Image%202026-12-11%20at%2019.31.35.jpeg" alt="Mina ve Mehmet anısı" onclick="openPhoto(this.src)">
+
+        <img src="images/WhatsApp%20Image%202026-12-11%20at%2019.31.35%20(1).jpeg" alt="Mina ve Mehmet anısı" onclick="openPhoto(this.src)">
+
+        <img src="images/WhatsApp%20Image%202026-12-11%20at%2019.31.35%20(2).jpeg" alt="Mina ve Mehmet anısı" onclick="openPhoto(this.src)">
+
+        <img src="images/WhatsApp%20Image%202026-12-11%20at%2019.31.36.jpeg" alt="Mina ve Mehmet anısı" onclick="openPhoto(this.src)">
+
+        <img src="images/WhatsApp%20Image%202026-12-11%20at%2019.31.36%20(1).jpeg" alt="Mina ve Mehmet anısı" onclick="openPhoto(this.src)">
+
+        <img src="images/WhatsApp%20Image%202026-12-11%20at%2019.31.36%20(2).jpeg" alt="Mina ve Mehmet anısı" onclick="openPhoto(this.src)">
+
+    </div>
+
+</section>
+
+<div id="photoViewer" class="photo-viewer" onclick="closePhoto()">
+    <span class="photo-close">&times;</span>
+    <img id="expandedPhoto" src="" alt="Büyük fotoğraf">
+</div>
+
+<script>
+function openPhoto(src) {
+    document.getElementById("expandedPhoto").src = src;
+    document.getElementById("photoViewer").style.display = "flex";
+}
+
+function closePhoto() {
+    document.getElementById("photoViewer").style.display = "none";
+}
+</script>
+
 
     <!-- BUGÜNÜN ŞARKISI -->
 
