@@ -1,1 +1,104 @@
 
+name: Song Change Notification
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - script.js
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repository checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect song changes
+        id: song
+        run: |
+          node <<'NODE'
+          const { execFileSync } = require("child_process");
+
+          const before = process.env.BEFORE;
+          const after = process.env.AFTER;
+
+          if (!before || /^0+$/.test(before)) {
+            process.exit(0);
+          }
+
+          function getSongs(ref) {
+            const source = execFileSync(
+              "git", ["show", `${ref}:script.js`],
+              { encoding: "utf8" }
+            );
+
+            const match = source.match(
+              /const dailySongs\s*=\s*\[([\s\S]*?)\];/
+            );
+
+            if (!match) return [];
+
+            const songs = [];
+            const regex = /\{\s*title:\s*"([^"]*)",\s*artist:\s*"([^"]*)",\s*id:\s*"([^"]*)"\s*\}/g;
+
+            let item;
+            while ((item = regex.exec(match[1])) !== null) {
+              songs.push({
+                title: item[1],
+                artist: item[2],
+                id: item[3]
+              });
+            }
+
+            return songs;
+          }
+
+          const oldSongs = getSongs(before);
+          const newSongs = getSongs(after);
+
+          let changed = -1;
+
+          for (let i = 0; i < Math.max(oldSongs.length, newSongs.length); i++) {
+            if (JSON.stringify(oldSongs[i]) !== JSON.stringify(newSongs[i])) {
+              changed = i;
+              break;
+            }
+          }
+
+          if (changed === -1 || !newSongs[changed]) {
+            console.log("Şarkı değişikliği bulunmadı.");
+            process.exit(0);
+          }
+
+          const song = newSongs[changed];
+
+          const fs = require("fs");
+          fs.appendFileSync(
+            process.env.GITHUB_OUTPUT,
+            `title=${song.title}\nartist=${song.artist}\n`
+          );
+          NODE
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+
+      - name: Send song notification
+        if: steps.song.outputs.title != ''
+        run: |
+          curl -X POST \
+            "${SUPABASE_URL}/functions/v1/send-push" \
+            -H "Content-Type: application/json" \
+            -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
+            -d "{\"song\":{\"title\":\"${SONG_TITLE}\",\"artist\":\"${SONG_ARTIST}\"}}"
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SONG_TITLE: ${{ steps.song.outputs.title }}
+          SONG_ARTIST: ${{ steps.song.outputs.artist }}
