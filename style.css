@@ -241,50 +241,78 @@ body {
 
 /* COUNTER */
 
+
+/* COUNTER */
+
 .love-counter {
     text-align: center;
-
     margin: 70px auto 0;
-
     padding: 50px 20px;
-
-    border-top:
-        1px solid rgba(255,255,255,0.08);
-
-    border-bottom:
-        1px solid rgba(255,255,255,0.08);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
 .love-counter p {
     font-size: 13px;
     letter-spacing: 3px;
     opacity: 0.6;
-    margin-bottom: 15px;
+    margin-bottom: 25px;
 }
 
-#daysTogether {
-    font-family: "Playfair Display", serif;
-
-    font-size:
-        clamp(70px, 12vw, 120px);
-
-    line-height: 1;
-
-    margin: 10px 0;
-
-    min-height: 120px;
-
+.counter-units {
     display: flex;
-
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(15px, 4vw, 45px);
+    margin: 20px 0;
 }
 
-.love-counter span {
-    font-size: 12px;
+.counter-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 65px;
+}
+
+.counter-unit strong {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(42px, 7vw, 75px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.counter-unit span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    opacity: 0.5;
+}
+
+.counter-small {
+    font-size: 13px;
+    letter-spacing: 1px;
+    opacity: 0.55;
+    margin-top: 15px;
+}
+
+.counter-heart {
+    display: block;
+    font-size: 11px;
     letter-spacing: 5px;
     opacity: 0.55;
+    margin-top: 20px;
 }
+
+@media (max-width: 600px) {
+    .counter-units {
+        gap: 20px 25px;
+    }
+
+    .counter-unit {
+        min-width: 55px;
+    }
+}
+
 
 
 /* NOTES */
